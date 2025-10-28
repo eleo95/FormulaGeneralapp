@@ -23,9 +23,9 @@ namespace FormulaGeneralapp
             Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
             Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
             Console.WriteLine("------------------------");
-            Console.WriteLine($"Result1: roots are {equ1.Solve()}");
-            Console.WriteLine($"Result2: roots are {equ2.Solve()}");
-            Console.WriteLine($"Result3: roots are {equ3.Solve()}");
+            Console.WriteLine($"Result1: roots are {new GeneralEquationSolver(equ1)}");
+            Console.WriteLine($"Result2: roots are {new GeneralEquationSolver(equ2)}");
+            Console.WriteLine($"Result3: roots are {new GeneralEquationSolver(equ3)}");
         }
 
         private void button1_Click(object sender, EventArgs e)
