@@ -16,16 +16,26 @@ namespace FormulaGeneralapp
         public Form1()
         {
             InitializeComponent();
+            var solver = new EquationSolver();
             var equ1 = new GeneralEquation(1, 8, 12);
+            var results1 = solver.SolveGeneralEquation(equ1);    
             var equ2 = new GeneralEquation(1, 2, 1);
+            var results2 = solver.SolveGeneralEquation(equ2);
             var equ3 = new GeneralEquation(1, 2, 5);
-            Console.WriteLine($"Result1: discriminant {equ1.CalculateDeterminant} is positive");
-            Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
-            Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
+            var results3 = solver.SolveGeneralEquation(equ3);
+            //Console.WriteLine($"Result1: discriminant {equ1.CalculateDeterminant} is positive");
+            //Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
+            //Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
             Console.WriteLine("------------------------");
-            Console.WriteLine($"Result1: roots are {new GeneralEquationSolver(equ1)}");
-            Console.WriteLine($"Result2: roots are {new GeneralEquationSolver(equ2)}");
-            Console.WriteLine($"Result3: roots are {new GeneralEquationSolver(equ3)}");
+            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ1));
+            Console.WriteLine(EquationPrinter.PrintRoots(results1));
+            Console.WriteLine("------------------------");
+            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ2));
+            Console.WriteLine(EquationPrinter.PrintRoots(results2));
+            Console.WriteLine("------------------------");
+            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ3));
+            Console.WriteLine(EquationPrinter.PrintRoots(results3));
+
         }
 
         private void button1_Click(object sender, EventArgs e)

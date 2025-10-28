@@ -3,7 +3,7 @@ using System;
 
 namespace FormulaGeneralapp.Classes
 {
-    internal class GeneralEquation
+    public class GeneralEquation
     {
         public readonly double a;
         public readonly double b;
