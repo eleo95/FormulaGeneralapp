@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace FormulaGeneralapp.Classes
 {
-    internal class EquationSolver
+    internal class GeneralEquationSolver
     {
-        public (double x1, double x2) SolveGeneralEquation(GeneralEquation equation)
+        public (double x1, double x2) Solve(GeneralEquation equation)
         {
             var discriminant = equation.CalculateDeterminant;
 

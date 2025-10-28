@@ -16,13 +16,13 @@ namespace FormulaGeneralapp
         public Form1()
         {
             InitializeComponent();
-            var solver = new EquationSolver();
+            var solver = new GeneralEquationSolver();
             var equ1 = new GeneralEquation(1, 8, 12);
-            var results1 = solver.SolveGeneralEquation(equ1);    
+            var results1 = solver.Solve(equ1);    
             var equ2 = new GeneralEquation(1, 2, 1);
-            var results2 = solver.SolveGeneralEquation(equ2);
+            var results2 = solver.Solve(equ2);
             var equ3 = new GeneralEquation(1, 2, 5);
-            var results3 = solver.SolveGeneralEquation(equ3);
+            var results3 = solver.Solve(equ3);
             //Console.WriteLine($"Result1: discriminant {equ1.CalculateDeterminant} is positive");
             //Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
             //Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
