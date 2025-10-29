@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Numerics;
 
 namespace FormulaGeneralapp.Classes
 {
@@ -13,9 +9,29 @@ namespace FormulaGeneralapp.Classes
             return $"{equation.a}x² + {equation.b}x + {equation.c} = 0";
         }
 
-        public static string PrintRoots((double x1, double x2) roots)
+        public static string PrintRoots((Complex x1, Complex x2) roots)
         {
-            return $"Las raices son x1: {roots.x1}, x2: {roots.x2}";
+
+
+            string ComplexStringFormatter(Complex c)
+            {
+                string real = c.Real.ToString();
+                string imaginary = c.Imaginary.ToString();
+                if (c.Imaginary == 0)
+                {
+                    imaginary = "";
+
+                } else if (c.Imaginary > 0)
+                {
+                    imaginary = $"+{imaginary}j";
+                } else
+                {
+                    imaginary = $"{imaginary}j";
+                }
+                return $"{real}{imaginary}";
+            }
+            
+            return $"Las raices son x1: {ComplexStringFormatter(roots.x1)}, x2: {ComplexStringFormatter(roots.x2)}";
         }
-    }
+}
 }

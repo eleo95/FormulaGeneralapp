@@ -1,7 +1,4 @@
-﻿using System.Numerics;
-using System;
-
-namespace FormulaGeneralapp.Classes
+﻿namespace FormulaGeneralapp.Classes
 {
     public class GeneralEquation
     {

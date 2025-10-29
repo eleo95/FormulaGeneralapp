@@ -1,19 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Numerics;
 
 namespace FormulaGeneralapp.Classes
 {
     internal class GeneralEquationSolver
     {
-        public (double x1, double x2) Solve(GeneralEquation equation)
+        public (Complex x1, Complex x2) Solve(GeneralEquation equation)
         {
             var discriminant = equation.CalculateDeterminant;
 
-            double x1 = (-equation.b + Math.Sqrt(discriminant)) / (2 * equation.a);
-            double x2 = (-equation.b - Math.Sqrt(discriminant)) / (2 * equation.a);
+            Complex x1 = (-equation.b + Complex.Sqrt(discriminant)) / (2 * equation.a);
+            Complex x2 = (-equation.b - Complex.Sqrt(discriminant)) / (2 * equation.a);
             return (x1, x2);
 
         }
