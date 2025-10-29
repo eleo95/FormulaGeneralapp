@@ -27,9 +27,8 @@ namespace FormulaGeneralapp
 
             var equation = new GeneralEquation(a, b, c);
 
-            var solver = new GeneralEquationSolver();
 
-            var result = solver.Solve(equation);
+            var result = equation.Solve()
 
             //this.label_result.Text = EquationPrinter.PrintRoots(result);
             MessageBox.Show($@" Para la ecuación {EquationPrinter.PrintGeneralEquation(equation)}, sus soluciones son:          

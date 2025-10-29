@@ -6,6 +6,11 @@ namespace FormulaGeneralapp.Classes
     {
         public static string PrintGeneralEquation(GeneralEquation equation)
         {
+			return $"x = (-{equation.b} ± √({equation.b}² - 4*{equation.a}*{equation.c})) / (2*{equation.a})";
+        }
+	 
+	 	public static string PrintPolinomial(GeneralEquation equation)
+        {
             return $"{equation.a}x² + {equation.b}x + {equation.c} = 0";
         }
 
