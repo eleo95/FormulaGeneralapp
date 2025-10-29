@@ -16,29 +16,32 @@ namespace FormulaGeneralapp
         public Form1()
         {
             InitializeComponent();
-            var solver = new GeneralEquationSolver();
-            var equ1 = new GeneralEquation(1, 8, 12);
-            var results1 = solver.Solve(equ1);    
-            var equ2 = new GeneralEquation(1, 2, 1);
-            var results2 = solver.Solve(equ2);
-            var equ3 = new GeneralEquation(1, 2, 5);
-            var results3 = solver.Solve(equ3);
-            //Console.WriteLine($"Result1: discriminant {equ1.CalculateDeterminant} is positive");
-            //Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
-            //Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
-            Console.WriteLine("------------------------");
-            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ1));
-            Console.WriteLine(EquationPrinter.PrintRoots(results1));
-            Console.WriteLine("------------------------");
-            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ2));
-            Console.WriteLine(EquationPrinter.PrintRoots(results2));
-            Console.WriteLine("------------------------");
-            Console.WriteLine(EquationPrinter.PrintGeneralEquation(equ3));
-            Console.WriteLine(EquationPrinter.PrintRoots(results3));
 
         }
 
         private void button1_Click(object sender, EventArgs e)
+        {
+            double a = Double.Parse(this.input_a.Text);
+            double b = Double.Parse(this.input_b.Text);
+            double c = Double.Parse(this.input_c.Text);
+
+            var equation = new GeneralEquation(a, b, c);
+
+            var solver = new GeneralEquationSolver();
+
+            var result = solver.Solve(equation);
+
+            //this.label_result.Text = EquationPrinter.PrintRoots(result);
+            MessageBox.Show($@" Para la ecuación {EquationPrinter.PrintGeneralEquation(equation)}, sus soluciones son:          
+    {EquationPrinter.PrintRoots(result)}", "Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }

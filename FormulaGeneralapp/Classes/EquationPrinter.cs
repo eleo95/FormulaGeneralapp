@@ -15,8 +15,8 @@ namespace FormulaGeneralapp.Classes
 
             string ComplexStringFormatter(Complex c)
             {
-                string real = c.Real.ToString();
-                string imaginary = c.Imaginary.ToString();
+                string real = c.Real.ToString("F");
+                string imaginary = c.Imaginary.ToString("F");
                 if (c.Imaginary == 0)
                 {
                     imaginary = "";
@@ -31,7 +31,7 @@ namespace FormulaGeneralapp.Classes
                 return $"{real}{imaginary}";
             }
             
-            return $"Las raices son x1: {ComplexStringFormatter(roots.x1)}, x2: {ComplexStringFormatter(roots.x2)}";
+            return $"x₁: {ComplexStringFormatter(roots.x1)}, x₂: {ComplexStringFormatter(roots.x2)}";
         }
 }
 }
