@@ -21,18 +21,35 @@ namespace FormulaGeneralapp
 
         private void button1_Click(object sender, EventArgs e)
         {
-            double a = Double.Parse(this.input_a.Text);
-            double b = Double.Parse(this.input_b.Text);
-            double c = Double.Parse(this.input_c.Text);
+            try
+            {
+                double a = Double.Parse(this.input_a.Text);
+                double b = Double.Parse(this.input_b.Text);
+                double c = Double.Parse(this.input_c.Text);
 
-            var equation = new GeneralEquation(a, b, c);
+                var equation = new GeneralEquation(a, b, c);
 
 
-            var result = equation.Solve()
+                var result = equation.Solve();
 
-            //this.label_result.Text = EquationPrinter.PrintRoots(result);
-            MessageBox.Show($@" Para la ecuación {EquationPrinter.PrintGeneralEquation(equation)}, sus soluciones son:          
+                MessageBox.Show($@" Para la ecuación {EquationPrinter.PrintGeneralEquation(equation)}, sus soluciones son:          
     {EquationPrinter.PrintRoots(result)}", "Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+            catch (FormatException ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show($"Error desconocido: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
