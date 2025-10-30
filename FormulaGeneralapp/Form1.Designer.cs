@@ -74,7 +74,6 @@
             this.input_b.Size = new System.Drawing.Size(164, 40);
             this.input_b.TabIndex = 2;
             this.input_b.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.input_b.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // input_c
             // 
@@ -128,7 +127,6 @@
             this.label1.Size = new System.Drawing.Size(263, 16);
             this.label1.TabIndex = 8;
             this.label1.Text = "* Donde a,b y c son números reales y a ≠ 0.";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // pictureBox1
             // 
