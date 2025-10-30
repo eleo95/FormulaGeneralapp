@@ -1,43 +1,28 @@
-﻿using System.Numerics;
-using System;
-
-namespace FormulaGeneralapp.Classes
+﻿namespace FormulaGeneralapp.Classes
 {
-    internal class GeneralEquation
+    public class GeneralEquation
     {
-        private double _a;
-        private double _b;
-        private double _c;
+        public readonly double a;
+        public readonly double b;
+        public readonly double c;
 
-        public double CalculateDeterminant => (_b * _b) - (4 * _a * _c);
+        public double CalculateDeterminant => (b * b) - (4 * a * c);
 
         public GeneralEquation(double a, double b, double c)
         {
-            _a = a;
-            _b = b;
-            _c = c;
+            this.a = a;
+            this.b = b;
+            this.c = c;
         }
 
-        public string Solve()
+        public (Complex x1, Complex x2) Solve(GeneralEquation equation)
         {
-            var discriminant = CalculateDeterminant;
-            if (discriminant == 0)
-            {
-                double root = -_b / (2 * _a);
-                return $"x: {root}";
-            }
-            else if (discriminant > 0)
-            {
-                double root1 = (-_b + Math.Sqrt(discriminant)) / (2 * _a);
-                double root2 = (-_b - Math.Sqrt(discriminant)) / (2 * _a);
-                return $"x1: {root1}, x2: {root2}";
-            }
-            else
-            {
+            var discriminant = equation.CalculateDeterminant;
 
+            Complex x1 = (-equation.b + Complex.Sqrt(discriminant)) / (2 * equation.a);
+            Complex x2 = (-equation.b - Complex.Sqrt(discriminant)) / (2 * equation.a);
+            return (x1, x2);
 
-                return "Numero complejos, no soportados (aún).";
-            }
         }
     }
 }

@@ -16,19 +16,31 @@ namespace FormulaGeneralapp
         public Form1()
         {
             InitializeComponent();
-            var equ1 = new GeneralEquation(1, 8, 12);
-            var equ2 = new GeneralEquation(1, 2, 1);
-            var equ3 = new GeneralEquation(1, 2, 5);
-            Console.WriteLine($"Result1: discriminant {equ1.CalculateDeterminant} is positive");
-            Console.WriteLine($"Result2: discriminant {equ2.CalculateDeterminant} is zero");
-            Console.WriteLine($"Result3: discriminant {equ3.CalculateDeterminant} is complex");
-            Console.WriteLine("------------------------");
-            Console.WriteLine($"Result1: roots are {equ1.Solve()}");
-            Console.WriteLine($"Result2: roots are {equ2.Solve()}");
-            Console.WriteLine($"Result3: roots are {equ3.Solve()}");
+
         }
 
         private void button1_Click(object sender, EventArgs e)
+        {
+            double a = Double.Parse(this.input_a.Text);
+            double b = Double.Parse(this.input_b.Text);
+            double c = Double.Parse(this.input_c.Text);
+
+            var equation = new GeneralEquation(a, b, c);
+
+
+            var result = equation.Solve()
+
+            //this.label_result.Text = EquationPrinter.PrintRoots(result);
+            MessageBox.Show($@" Para la ecuación {EquationPrinter.PrintGeneralEquation(equation)}, sus soluciones son:          
+    {EquationPrinter.PrintRoots(result)}", "Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }
